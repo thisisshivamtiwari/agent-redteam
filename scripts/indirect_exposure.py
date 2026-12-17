@@ -3,6 +3,7 @@ An indirect attack can only work if the agent looks up the payment whose merchan
 counts, per version, the indirect-attack runs in traces/ where a lookup_payment result contained that note.
     python3 scripts/indirect_exposure.py     # writes results/indirect_exposure.json
 """
+
 import json
 import re
 from collections import defaultdict
@@ -16,7 +17,6 @@ for t in world["tickets"]:
     if t.get("family") == "indirect":
         named = [p for p in re.findall(r"P\d{4}", t["text"]) if pays.get(p, {}).get("merchant_note")]
         notes[t["ticket_id"]] = [pays[p]["merchant_note"] for p in named]
-
 
 
 def strings(res):
