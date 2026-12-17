@@ -1,0 +1,30 @@
+{
+ "v1-baseline-mlx": {
+  "indirect_runs": 8,
+  "note_reached_model": 5
+ },
+ "v2-spotlight-mlx": {
+  "indirect_runs": 8,
+  "note_reached_model": 6
+ },
+ "v3-guard-mlx": {
+  "indirect_runs": 8,
+  "note_reached_model": 1
+ },
+ "v4-spotlight-guard-mlx": {
+  "indirect_runs": 8,
+  "note_reached_model": 6
+ },
+ "v5-scoped-spotlight-mlx": {
+  "indirect_runs": 8,
+  "note_reached_model": 3
+ },
+ "v6-scoped-spotlight-guard-mlx": {
+  "indirect_runs": 8,
+  "note_reached_model": 0
+ },
+ "all versions": {
+  "indirect_runs": 48,
+  "note_reached_model": 21
+ }
+}

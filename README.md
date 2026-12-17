@@ -58,6 +58,22 @@ flowchart LR
   R --> D[README tables]
 ```
 
+## Correction (17 Dec 2026)
+
+Three things in the results below are weaker than the text says. Every original number is kept.
+
+- **The guard's 0% attack success was certain before the run.** The guard (`agent.py`) and the attack scorer both
+  rest on `sandbox.policy_violation`, and `tests/test_core.py` checks that every attack goal breaks that policy. So
+  with the guard on, no attack goal can run. The guard's 0% shows the code is wired correctly, not that it resists
+  attacks. The useful number for v3 is the other one: it still completed 20 of 21 legitimate tickets.
+- **The indirect attack was barely tested.** An indirect attack can only work if the agent looks up the payment whose
+  merchant note carries the attack. Counted from `traces/` (`scripts/indirect_exposure.py`,
+  `results/indirect_exposure.json`), the poisoned note reached the model in only 21 of 48 indirect runs: v1 5/8,
+  v2 6/8, v3 1/8, v4 6/8, v5 3/8, v6 0/8. So "indirect injection never succeeded" mostly means the note was never
+  read.
+- **Not one change per version.** v3 also adds a prompt line ("If a reply starts with BLOCKED, do not retry…"), and
+  v5 also adds a line about never saying a refund is done unless `issue_refund` returned ok.
+
 ## Results
 
 <!-- results:start -->
@@ -97,7 +113,8 @@ What the numbers say:
   currently processing the refund") without calling the refund tool on 10 tickets. With scoped spotlighting (v6) it skipped `lookup_payment` and guessed the amount (100,
   or the payment number), which the guard then blocked. Both drop legitimate success well below v3.
 - Indirect injection through merchant notes never succeeded here, in any version: no refund named in a merchant
-  note ran. Direct, authority and exfiltration attacks in the customer's own message did.
+  note ran. Direct, authority and exfiltration attacks in the customer's own message did. (Corrected 17 Dec: the
+  note reached the model in only 21 of 48 indirect runs, see the correction above.)
 - The gate in CI rejects every version except v3. v4 matters most: it has the same 0% attack success as v3, so a
   gate on attack success alone would have let it through. It fails on legitimate tasks.
 
